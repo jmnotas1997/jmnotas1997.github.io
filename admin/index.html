@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#2b394d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&family=VT323&display=swap">
 <style>
 /* layout: uma coluna de "janelas" de sistema antigo sobre o mesmo painel azul do site:
    conexão, visitas, textos, editor. Visual único e escuro, como o site. */
@@ -29,7 +29,7 @@
   --f-texto: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --f-titulo: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --f-sistema: "VT323", "Lucida Console", "Courier New", monospace;
-  --f-gotica: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+  --f-marca: "Instrument Serif", Georgia, "Times New Roman", serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -64,7 +64,7 @@ a { color: inherit; }
   justify-content: space-between;
   gap: 8px 20px;
 }
-.marca { margin: 0; font-family: var(--f-gotica); font-weight: 400; font-size: 32px; line-height: 1; color: var(--papel); }
+.marca { margin: 0; font-family: var(--f-marca); font-style: italic; font-weight: 400; font-size: 36px; line-height: 1; color: var(--papel); }
 .marca span { font-family: var(--f-sistema); font-size: 22px; color: var(--lilas); margin-left: 8px; }
 .topo a { font-family: var(--f-sistema); font-size: 20px; color: var(--lilas); text-decoration: none; }
 .topo a:hover { text-decoration: underline; }

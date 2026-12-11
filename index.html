@@ -11,12 +11,12 @@
 <meta name="theme-color" content="#2b394d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=UnifrakturMaguntia&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Instrument+Serif:ital@0;1&family=VT323&display=swap">
 <!-- Contador de visitas (GoatCounter). Cada texto é contado como uma página própria pelo script abaixo. -->
 <script id="gc-script" data-goatcounter="https://ensaiosalienista.goatcounter.com/count" data-goatcounter-settings='{"no_onload": true}' async src="https://gc.zgo.at/count.js"></script>
 <style>
 /* layout: painel de blog de 2012 (barra lateral fixa com busca + coluna de conteúdo),
-   com poucas legendas de "vídeo achado" estilo corecore; um único visual escuro, de propósito */
+   um único visual escuro, de propósito */
 :root {
   --chao: #2b394d;          /* fundo do painel */
   --chao-fundo: #19222f;    /* faixas e janelas */
@@ -31,7 +31,7 @@
   --f-texto: "Libre Baskerville", Georgia, "Times New Roman", serif;
   --f-legenda: "Archivo", "Arial Black", "Helvetica Neue", Arial, sans-serif;
   --f-sistema: "VT323", "Lucida Console", "Courier New", monospace;
-  --f-gotica: "UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
+  --f-marca: "Instrument Serif", Georgia, "Times New Roman", serif;
 
   --grao: none;
   color-scheme: dark;
@@ -75,24 +75,6 @@ a { color: inherit; }
 [tabindex="-1"]:focus { outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-/* ---------- letreiro ---------- */
-.faixa {
-  background: var(--chao-fundo);
-  color: var(--lilas);
-  font-family: var(--f-sistema);
-  font-size: 19px;
-  line-height: 1;
-  padding-block: 7px 6px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  overflow: hidden;
-  white-space: nowrap;
-  border-bottom: 1px solid #0e141c;
-}
-.faixa-trilho { display: inline-flex; animation: letreiro 120s linear infinite; }
-.faixa-trilho span { padding-right: 2em; }
-@keyframes letreiro { to { transform: translateX(-50%); } }
-
 /* ---------- casca ---------- */
 .casca {
   display: grid;
@@ -128,9 +110,12 @@ a { color: inherit; }
 }
 .marca {
   margin: 0;
-  font-family: var(--f-gotica);
-  font-size: 34px;
-  line-height: 1;
+  font-family: var(--f-marca);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 40px;
+  line-height: .95;
+  letter-spacing: -.01em;
   color: var(--papel);
 }
 .marca a { text-decoration: none; }
@@ -332,65 +317,6 @@ a { color: inherit; }
 .post-tags a { color: var(--link); text-decoration: none; }
 .post-tags a:hover { text-decoration: underline; }
 
-/* ---------- legendas (vídeo achado) ---------- */
-.legenda {
-  position: relative;
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  max-width: 100%;
-  overflow: hidden;
-  border-radius: 2px;
-  background: #000;
-  text-decoration: none;
-  box-shadow: 0 10px 30px rgba(5, 8, 14, .45);
-  isolation: isolate;
-}
-.legenda canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-  filter: saturate(1.15) contrast(1.05);
-}
-.legenda::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    repeating-linear-gradient(0deg, rgba(0, 0, 0, .2) 0 1px, transparent 1px 3px),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, .55) 100%);
-}
-.legenda-texto {
-  max-width: 88%;
-  font-family: var(--f-legenda);
-  font-weight: 800;
-  font-size: clamp(18px, 3.6vw, 29px);
-  line-height: 1.2;
-  color: #fff;
-  text-align: center;
-  white-space: pre-line;
-  text-wrap: balance;
-  text-shadow:
-    2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000,
-    1.5px 1.5px #000, -1.5px -1.5px #000, 1.5px -1.5px #000, -1.5px 1.5px #000,
-    5px 0 rgba(0, 200, 255, .4), -5px 0 rgba(255, 40, 110, .4);
-}
-.legenda-fonte {
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 10px;
-  text-align: right;
-  font-family: var(--f-sistema);
-  font-size: 18px;
-  color: rgba(255, 255, 255, .85);
-  text-shadow: 0 0 4px #000;
-}
-.legenda:hover .legenda-fonte { color: var(--lilas); }
-
 /* ---------- cabeçalhos de seção ---------- */
 .secao { display: grid; gap: 6px; }
 .secao-titulo {
@@ -564,7 +490,7 @@ a { color: inherit; }
 .l2 { background: var(--lilas); color: var(--tinta); }
 .l2 .ladrilho-titulo { font-family: var(--f-legenda); font-weight: 900; font-size: 19px; line-height: 1.05; text-transform: uppercase; letter-spacing: -.01em; }
 .l3 { background: #0b0d11; color: var(--papel); }
-.l3 .ladrilho-titulo { font-family: var(--f-gotica); font-size: 25px; line-height: 1.1; }
+.l3 .ladrilho-titulo { font-family: var(--f-marca); font-size: 25px; line-height: 1.1; }
 .ladrilho:nth-child(3n+1) { transform: rotate(-1.2deg); }
 .ladrilho:nth-child(4n+2) { transform: rotate(.9deg); }
 .ladrilho:hover { transform: rotate(0) scale(1.03); }
@@ -596,11 +522,6 @@ a { color: inherit; }
 @media (min-width: 861px) {
   .feed > .post:nth-child(4n+2) { transform: rotate(-.5deg) translateX(-8px); }
   .feed > .post:nth-child(4n+3) { transform: rotate(.4deg) translateX(10px); }
-  .feed > .legenda { transform: rotate(-1deg); }
-  .feed > .legenda:nth-child(even) { transform: rotate(.8deg); }
-}
-@media (min-width: 1100px) {
-  .feed > .legenda { margin-inline: -36px; max-width: none; }
 }
 
 /* ---------- celular ---------- */
@@ -624,7 +545,6 @@ a { color: inherit; }
   .post { padding: 26px 20px 18px; }
   .leitura { padding: 30px 20px 22px; }
   .leitura .post-corpo { font-size: 16.5px; }
-  .legenda { aspect-ratio: 4 / 3; }
   .vizinhos { grid-template-columns: 1fr; }
   .viz.prox { grid-column: 1; }
 }
@@ -635,14 +555,12 @@ a { color: inherit; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body::after, .faixa-trilho, .cursor { animation: none; }
+  body::after, .cursor { animation: none; }
   .ladrilho { transition: none; }
 }
 </style>
 </head>
 <body>
-
-<div class="faixa" aria-hidden="true"><div class="faixa-trilho" id="faixa"></div></div>
 
 <div class="casca">
   <aside class="lado">
@@ -686,14 +604,6 @@ a { color: inherit; }
     { k: "artigo",  um: "artigo",  varios: "artigos",  rota: "artigos",  todos: "todos os artigos" },
     { k: "critica", um: "crítica", varios: "críticas", rota: "criticas", todos: "todas as críticas" }
   ];
-
-  // Legendas: trechos dos próprios textos, mostrados como vídeos achados.
-  var LEGENDA_TOPO = { id: "o-sentido-da-vida-so", texto: "NINGUEM PENSA NO SENTIDO DA VIDA QUANDO SE ESTÁ FELIZ", cena: "noite" };
-  var LEGENDAS_FEED = [
-    { id: "tour-de-france", texto: "Eles gostam da corrida\nEnjoy the ride", cena: "estrada" },
-    { id: "cheiro", texto: "Eu gosto do cheiro que Goiânia tem a noite", cena: "noite" }
-  ];
-  var LEGENDA_ARQUIVO = { id: "bobagem", texto: "Isso tudo é bobagem", cena: "chuva" };
 
   var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
   var MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -879,15 +789,6 @@ a { color: inherit; }
   }
 
   // ---------- peças ----------
-  function legenda(q, seed) {
-    var t = porId[q.id];
-    if (!t) return "";
-    return '<a class="legenda" href="#' + t.id + '">' +
-      '<canvas width="160" height="90" data-cena="' + q.cena + '" data-seed="' + seed + '" aria-hidden="true"></canvas>' +
-      '<span class="legenda-texto">' + esc(q.texto) + '</span>' +
-      '<span class="legenda-fonte">' + esc(t.titulo) + ' →</span>' +
-      '</a>';
-  }
   function tags(t) {
     var tp = tipoDe(t), d = dataCurta(t);
     return '<p class="post-tags"><a href="#' + tp.rota + '">#' + esc(tp.um) + '</a>' +
@@ -947,15 +848,10 @@ a { color: inherit; }
   function telaInicio() {
     var feed = porData(todos);
     var h = '<h1 class="sr" tabindex="-1">Ensaios Alienista</h1>' +
-      legenda(LEGENDA_TOPO, 11) +
       '<div class="portas">' + tiposAtivos.map(porta).join("") + '</div>' +
       '<p class="rotulo">todos os textos' + (temDatas ? ORDEM : "") + '</p>' +
       '<div class="feed">';
-    feed.forEach(function (t, i) {
-      h += cartao(t, "feed");
-      if (i === 4 && LEGENDAS_FEED[0]) h += legenda(LEGENDAS_FEED[0], 21);
-      if (i === 12 && LEGENDAS_FEED[1]) h += legenda(LEGENDAS_FEED[1], 22);
-    });
+    feed.forEach(function (t) { h += cartao(t, "feed"); });
     return h + "</div>";
   }
   function telaLista(tp) {
@@ -973,7 +869,6 @@ a { color: inherit; }
   }
   function telaArquivo() {
     return cabecalho("arquivo", todos.length + " textos · tudo de uma vez") +
-      legenda(LEGENDA_ARQUIVO, 63) +
       '<div class="colagem">' + porData(todos).map(function (t, i) {
         var d = dataCurta(t);
         return '<a class="ladrilho l' + (i % 4) + ' ' + (ehPoema(t) ? "poema" : "prosa") + '" href="#' + t.id + '"><span class="ladrilho-tipo">' + esc(tipoDe(t).um) + (d ? " · " + d : "") + '</span><span class="ladrilho-titulo">' + esc(t.titulo) + '</span></a>';
@@ -1140,9 +1035,6 @@ a { color: inherit; }
       var dig = String(todos.length);
       while (dig.length < 6) dig = "0" + dig;
       document.getElementById("contador").innerHTML = dig.split("").map(function (n) { return "<b>" + n + "</b>"; }).join("");
-
-      var frases = porData(todos).map(function (t) { return t.titulo.toLowerCase(); }).join("  ✦  ") + "  ✦  ";
-      document.getElementById("faixa").innerHTML = "<span>" + esc(frases) + "</span><span>" + esc(frases) + "</span>";
 
       desenhar();
     })
