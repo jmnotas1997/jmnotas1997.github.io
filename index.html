@@ -602,7 +602,8 @@ a { color: inherit; }
     { k: "poema",   um: "poema",   varios: "poemas",   rota: "poemas",   todos: "todos os poemas" },
     { k: "ensaio",  um: "ensaio",  varios: "ensaios",  rota: "ensaios",  todos: "todos os ensaios" },
     { k: "artigo",  um: "artigo",  varios: "artigos",  rota: "artigos",  todos: "todos os artigos" },
-    { k: "critica", um: "crítica", varios: "críticas", rota: "criticas", todos: "todas as críticas" }
+    { k: "critica", um: "crítica", varios: "críticas", rota: "criticas", todos: "todas as críticas" },
+    { k: "nota",    um: "nota",    varios: "notas",    rota: "notas",    todos: "todas as notas" }
   ];
 
   var MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
@@ -802,6 +803,8 @@ a { color: inherit; }
     } else if (poema) {
       if (t.texto.length <= 650) corpo = corpoHTML(t.texto);
       else { corpo = corpoHTML(primeirasLinhas(t.texto, 480)); mais = true; }
+    } else if (t.texto.length <= 420) {
+      corpo = corpoHTML(t.texto);
     } else {
       corpo = "<p>" + esc(trecho(t.texto, modo === "longo" ? 520 : 340)) + "</p>";
       mais = true;
